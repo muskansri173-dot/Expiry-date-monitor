@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiry Date Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>✓ Expiry Monitor</h2>
+
+        <nav>
+            <button onclick="showAll()">Dashboard</button>
+            <button onclick="showAll()">All Products</button>
+            <button onclick="filterStatus('soon')">Expiring Soon</button>
+            <button onclick="filterStatus('expired')">Expired Products</button>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <h1>Expiry Date Monitor</h1>
+            <p>Manage and monitor your product expiry dates.</p>
+            <button onclick="openForm()">+ Add Product</button>
+        </header>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Expiring Soon</h3>
+                <h2 id="soonCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Expired Products</h3>
+                <h2 id="expiredCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Not Yet Expired</h3>
+                <h2 id="validCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="product-section">
+
+            <h2>Product Management</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+                oninput="renderProducts()"
+            >
+
+            <select id="categoryFilter" onchange="renderProducts()">
+                <option value="">All Categories</option>
+                <option>Food and Beverages</option>
+                <option>Dairy Products</option>
+                <option>Medicines</option>
+                <option>Skincare</option>
+                <option>Cosmetics</option>
+                <option>Household Products</option>
+                <option>Others</option>
+            </select>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Purchase Date</th>
+                        <th>Expiry Date</th>
+                        <th>Remaining Days</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable"></tbody>
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+<div id="productModal" class="modal">
+    <div class="modal-content">
+
+        <h2 id="formHeading">Add Product</h2>
+
+        <form id="productForm">
+
+            <input type="hidden" id="editId">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" required>
+
+            <label>Category</label>
+            <select id="productCategory" required>
+                <option value="">Select Category</option>
+                <option>Food and Beverages</option>
+                <option>Dairy Products</option>
+                <option>Medicines</option>
+                <option>Skincare</option>
+                <option>Cosmetics</option>
+                <option>Household Products</option>
+                <option>Others</option>
+            </select>
+
+            <label>Purchase Date</label>
+            <input type="date" id="purchaseDate" required>
+
+            <label>Expiry Date</label>
+            <input type="date" id="expiryDate" required>
+
+            <label>Quantity</label>
+            <input type="number" id="quantity" min="1" value="1" required>
+
+            <label>Description</label>
+            <textarea id="description"></textarea>
+
+            <button type="submit">Save Product</button>
+            <button type="button" onclick="closeForm()">Cancel</button>
+
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
